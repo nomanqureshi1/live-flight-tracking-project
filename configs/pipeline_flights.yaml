@@ -1,0 +1,27 @@
+spark:
+  app_name: "skypipe"
+  master: "local[*]" 
+
+minio:
+  endpoint: "http://localhost:9002"
+  access_key: "admin"
+  secret_key: "password123"
+
+
+source:
+  api_url: "https://opensky-network.org/api/states/all"
+  rate_limit_seconds: 10
+
+storage:
+  bronze: "s3a://bronze/flights"
+  silver: "s3a://silver/flights"
+  gold_dims: "s3a://gold/dimensions"
+  gold_fact: "s3a://gold/facts"
+
+transformations:
+  dedup_keys: ["icao24", "time_position"]
+  partition_by: "ingestion_date"
+
+quality:
+  checks: [row_count, null_check, freshness]
+  min_rows: 100
